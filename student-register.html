@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Registration - UHS GAHIRI</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="form-page">
+
+    <div class="form-box">
+
+        <h1>🎓 Student Registration</h1>
+
+        <p>UHS GAHIRI School</p>
+
+        <form id="studentForm">
+
+            <label>Student Name</label>
+
+            <input
+                type="text"
+                id="studentName"
+                placeholder="Student का नाम"
+                required
+            >
+
+
+            <label>Student ID</label>
+
+            <input
+                type="text"
+                id="studentId"
+                placeholder="जैसे S001"
+                required
+            >
+
+
+            <label>Mobile Number</label>
+
+            <input
+                type="tel"
+                id="studentMobile"
+                placeholder="10 digit Mobile Number"
+                maxlength="10"
+                required
+            >
+
+
+            <!-- CLASS -->
+
+            <label>Class</label>
+
+            <select
+                id="studentClass"
+                onchange="classChanged()"
+                required
+            >
+
+                <option value="">
+                    Class चुनें
+                </option>
+
+                <option value="9">
+                    Class 9
+                </option>
+
+                <option value="10">
+                    Class 10
+                </option>
+
+                <option value="11">
+                    Class 11
+                </option>
+
+                <option value="12">
+                    Class 12
+                </option>
+
+            </select>
+
+
+            <!-- STREAM -->
+
+            <div id="streamBox" style="display:none;">
+
+                <label>Stream</label>
+
+                <select id="studentStream">
+
+                    <option value="">
+                        Stream चुनें
+                    </option>
+
+                    <option value="Science">
+                        Science
+                    </option>
+
+                    <option value="Arts">
+                        Arts
+                    </option>
+
+                    <option value="Commerce">
+                        Commerce
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <label>Password</label>
+
+            <input
+                type="password"
+                id="studentPassword"
+                placeholder="Password"
+                required
+            >
+
+
+            <label>Confirm Password</label>
+
+            <input
+                type="password"
+                id="studentConfirmPassword"
+                placeholder="Password दोबारा डालें"
+                required
+            >
+
+
+            <button type="submit">
+                REGISTER
+            </button>
+
+        </form>
+
+
+        <button
+            class="back-btn"
+            onclick="window.location.href='index.html'">
+
+            ← Back to Login
+
+        </button>
+
+
+        <p id="studentMessage"></p>
+
+    </div>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>

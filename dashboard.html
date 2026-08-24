@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Principal Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <header class="top-header">
+        <div>
+            <h1>Principal Dashboard</h1>
+            <p>UHS GAHIRI</p>
+        </div>
+
+        <button class="logout-btn" onclick="logout()">
+            Logout
+        </button>
+    </header>
+
+
+    <div class="welcome">
+        <h2>Welcome, Principal 👨‍💼</h2>
+        <p>School Management System</p>
+    </div>
+
+
+    <div class="dashboard-grid">
+
+        <div class="dashboard-card" onclick="addTeacher()">
+            <div class="card-icon">👨‍🏫</div>
+            <h3>Add Teacher</h3>
+            <p>नया Teacher जोड़ें</p>
+        </div>
+
+
+        <div class="dashboard-card" onclick="manageTeachers()">
+            <div class="card-icon">👥</div>
+            <h3>Teachers</h3>
+            <p>Teachers की जानकारी</p>
+        </div>
+
+
+        <div class="dashboard-card" onclick="manageStudents()">
+            <div class="card-icon">🎓</div>
+            <h3>Students</h3>
+            <p>Students की जानकारी</p>
+        </div>
+
+
+        <div class="dashboard-card" onclick="attendance()">
+            <div class="card-icon">📋</div>
+            <h3>Attendance</h3>
+            <p>Attendance देखें</p>
+        </div>
+
+
+        <div class="dashboard-card" onclick="results()">
+            <div class="card-icon">📊</div>
+            <h3>Results</h3>
+            <p>Student Result</p>
+        </div>
+
+
+        <div class="dashboard-card" onclick="notice()">
+            <div class="card-icon">📢</div>
+            <h3>Notice</h3>
+            <p>School Notice</p>
+        </div>
+
+    </div>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>

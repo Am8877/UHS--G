@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="hi">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>UHS GAHIRI School App</title>
+
+    <!-- PWA Manifest -->
+    <link
+        rel="manifest"
+        href="manifest.json"
+    >
+
+    <!-- App Theme Color -->
+    <meta
+        name="theme-color"
+        content="#0757a0"
+    >
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+</head>
+
+<body>
+
+    <div class="app">
+
+        <div class="logo">
+            🎓
+        </div>
+
+        <h1>UHS GAHIRI</h1>
+
+        <p class="subtitle">
+            School Management App
+        </p>
+
+
+        <div class="login-box">
+
+            <h2>Login</h2>
+
+
+            <label>
+                Select Login Type
+            </label>
+
+            <select id="loginType">
+
+                <option value="principal">
+                    Principal
+                </option>
+
+                <option value="teacher">
+                    Teacher
+                </option>
+
+                <option value="student">
+                    Student
+                </option>
+
+            </select>
+
+
+            <input
+                type="text"
+                id="username"
+                placeholder="Username / ID"
+            >
+
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Password"
+            >
+
+
+            <button onclick="login()">
+                LOGIN
+            </button>
+
+
+            <button
+                class="register-btn"
+                onclick="studentRegister()"
+            >
+                Student Registration
+            </button>
+
+
+            <p
+                class="forgot"
+                onclick="forgotPassword()"
+            >
+                Forgot Password?
+            </p>
+
+
+            <p id="message"></p>
+
+        </div>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+
+    <!-- Service Worker Registration -->
+    <script>
+
+        if ("serviceWorker" in navigator) {
+
+            window.addEventListener("load", function () {
+
+                navigator.serviceWorker.register(
+                    "service-worker.js"
+                );
+
+            });
+
+        }
+
+    </script>
+
+</body>
+</html>

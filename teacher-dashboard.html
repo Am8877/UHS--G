@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Teacher Dashboard - UHS GAHIRI</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <header class="top-header">
+
+        <div>
+            <h1>Teacher Dashboard</h1>
+            <p>UHS GAHIRI</p>
+        </div>
+
+        <button class="logout-btn" onclick="teacherLogout()">
+            Logout
+        </button>
+
+    </header>
+
+
+    <div class="welcome">
+
+        <h2 id="teacherWelcome">
+            Welcome, Teacher 👨‍🏫
+        </h2>
+
+        <p id="teacherInfo">
+            Teacher Panel
+        </p>
+
+    </div>
+
+
+    <div class="dashboard-grid">
+
+        <!-- Profile -->
+
+        <div class="dashboard-card" onclick="teacherProfile()">
+
+            <div class="card-icon">👤</div>
+
+            <h3>My Profile</h3>
+
+            <p>Teacher की जानकारी</p>
+
+        </div>
+
+
+        <!-- Subject -->
+
+        <div class="dashboard-card" onclick="mySubject()">
+
+            <div class="card-icon">📚</div>
+
+            <h3>My Subject</h3>
+
+            <p>अपने Subject देखें</p>
+
+        </div>
+
+
+        <!-- Students -->
+
+        <div class="dashboard-card" onclick="myStudents()">
+
+            <div class="card-icon">🎓</div>
+
+            <h3>My Students</h3>
+
+            <p>Students की जानकारी</p>
+
+        </div>
+
+
+        <!-- Attendance -->
+
+        <div class="dashboard-card" onclick="teacherAttendance()">
+
+            <div class="card-icon">📋</div>
+
+            <h3>Attendance</h3>
+
+            <p>Student Attendance</p>
+
+        </div>
+
+
+        <!-- Marks -->
+
+        <div class="dashboard-card" onclick="teacherMarks()">
+
+            <div class="card-icon">📝</div>
+
+            <h3>Marks / Result</h3>
+
+            <p>Marks और Result डालें</p>
+
+        </div>
+
+
+        <!-- Notice -->
+
+        <div class="dashboard-card" onclick="teacherNotice()">
+
+            <div class="card-icon">📢</div>
+
+            <h3>Notice</h3>
+
+            <p>School Notice देखें</p>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+  </html>

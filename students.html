@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Students - UHS GAHIRI</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #eef5ff;
+}
+
+header {
+    background: #333;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+.container {
+    width: 94%;
+    max-width: 800px;
+    margin: 25px auto;
+}
+
+.card {
+    background: white;
+    margin-bottom: 15px;
+    padding: 18px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px #ccc;
+}
+
+.student-name {
+    font-size: 20px;
+    font-weight: bold;
+    color: #0757a0;
+}
+
+.info {
+    margin-top: 8px;
+    color: #555;
+}
+
+.delete {
+    margin-top: 12px;
+    padding: 9px 15px;
+    background: #d32f2f;
+    color: white;
+    border: none;
+    border-radius: 6px;
+}
+
+.empty {
+    background: white;
+    padding: 25px;
+    text-align: center;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px #ccc;
+}
+
+.error {
+    background: #f8d7da;
+    color: #721c24;
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.back {
+    display: block;
+    width: 220px;
+    margin: 25px auto;
+    padding: 12px;
+    background: #333;
+    color: white;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 7px;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>UHS GAHIRI</h1>
+    <p>👨‍🎓 Student Management</p>
+</header>
+
+<div class="container">
+
+    <h2>Registered Students</h2>
+
+    <div id="studentList">
+        Loading students...
+    </div>
+
+</div>
+
+<a class="back" href="admin-dashboard.html">
+← Back to Principal Dashboard
+</a>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+
+<script>
+
+async function loadStudents() {
+
+    const list = document.getElementById("studentList");
+
+    list.innerHTML = "Loading students...";
+
+    try {
+
+        const { data, error } =
+            await supabaseClient
+            .from("students")
+            .select("*")
+            .order("name", { ascending: true });
+
+        if (error) {
+            throw error;
+        }
+
+        list.innerHTML = "";
+
+        if (!data || data.length === 0) {
+
+            list.innerHTML = `
+                <div class="empty">
+                    <h3>👨‍🎓 No Students</h3>
+                    <p>
+                        Abhi tak koi student registered nahi hai.
+                    </p>
+                </div>
+            `;
+
+            return;
+        }
+
+        data.forEach(function(student) {
+
+            const div = document.createElement("div");
+
+            div.className = "card";
+
+            div.innerHTML = `
+
+                <div class="student-name">
+                    👨‍🎓 ${student.name || "Student"}
+                </div>
+
+                <div class="info">
+                    🆔 Student ID:
+                    <b>${student.student_id || "-"}</b>
+                </div>
+
+                <div class="info">
+                    📧 Email:
+                    ${student.email || "-"}
+                </div>
+
+                <button
+                    class="delete"
+                    onclick="deleteStudent('${student.id}')">
+
+                    🗑️ Delete Student
+
+                </button>
+
+            `;
+
+            list.appendChild(div);
+
+        });
+
+    } catch (error) {
+
+        console.error(error);
+
+        list.innerHTML = `
+            <div class="error">
+                ❌ Database se students load nahi ho rahe hain.
+                <br><br>
+                ${error.message}
+            </div>
+        `;
+    }
+}
+
+
+async function deleteStudent(id) {
+
+    const confirmDelete =
+        confirm("Kya aap is student ko delete karna chahte hain?");
+
+    if (!confirmDelete) {
+        return;
+    }
+
+    try {
+
+        const { error } =
+            await supabaseClient
+            .from("students")
+            .delete()
+            .eq("id", id);
+
+        if (error) {
+            throw error;
+        }
+
+        alert("Student successfully delete ho gaya ✅");
+
+        loadStudents();
+
+    } catch (error) {
+
+        alert(
+            "Student delete nahi hua ❌\n" +
+            error.message
+        );
+
+    }
+}
+
+
+loadStudents();
+
+</script>
+
+</body>
+</html>

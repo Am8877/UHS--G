@@ -1,0 +1,364 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0757a0, #1e88e5);
+    padding: 20px;
+}
+
+
+/* =========================
+   LOGIN PAGE
+========================= */
+
+.app {
+    width: 100%;
+    max-width: 420px;
+    margin: 30px auto;
+    text-align: center;
+}
+
+.logo {
+    width: 85px;
+    height: 85px;
+    background: white;
+    border-radius: 50%;
+    margin: 0 auto 15px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 45px;
+
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+
+h1 {
+    color: white;
+    font-size: 28px;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    color: #e8f3ff;
+    margin-bottom: 25px;
+}
+
+.login-box {
+    background: white;
+    border-radius: 20px;
+    padding: 25px;
+
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+
+    text-align: left;
+}
+
+.login-box h2 {
+    text-align: center;
+    color: #0757a0;
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-top: 10px;
+    margin-bottom: 7px;
+
+    font-weight: bold;
+    color: #333;
+}
+
+select,
+input {
+    width: 100%;
+
+    padding: 13px;
+
+    margin-bottom: 12px;
+
+    border: 1px solid #ccc;
+    border-radius: 10px;
+
+    font-size: 15px;
+
+    outline: none;
+}
+
+select:focus,
+input:focus {
+    border-color: #0757a0;
+}
+
+button {
+    width: 100%;
+
+    padding: 13px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: #0757a0;
+    color: white;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+.register-btn {
+    margin-top: 10px;
+    background: #198754;
+}
+
+.forgot {
+    text-align: center;
+
+    color: #0757a0;
+
+    margin-top: 18px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+#message {
+    text-align: center;
+
+    margin-top: 15px;
+
+    font-weight: bold;
+}
+
+
+/* =========================
+   PRINCIPAL DASHBOARD
+========================= */
+
+.dashboard {
+    width: 100%;
+    max-width: 900px;
+
+    margin: auto;
+}
+
+.top-header {
+    background: white;
+
+    padding: 18px;
+
+    border-radius: 15px;
+
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 20px;
+
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+}
+
+.top-header h1 {
+    color: #0757a0;
+
+    font-size: 24px;
+
+    margin: 0;
+}
+
+.top-header p {
+    color: #666;
+
+    margin-top: 5px;
+}
+
+.logout-btn {
+    width: auto;
+
+    padding: 10px 16px;
+
+    background: #dc3545;
+}
+
+.welcome {
+    color: white;
+
+    margin-bottom: 20px;
+}
+
+.welcome h2 {
+    margin-bottom: 5px;
+}
+
+.dashboard-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 15px;
+}
+
+.dashboard-card {
+    background: white;
+
+    padding: 22px 15px;
+
+    border-radius: 16px;
+
+    text-align: center;
+
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-3px);
+}
+
+.dashboard-card:active {
+    transform: scale(0.97);
+}
+
+.card-icon {
+    font-size: 40px;
+
+    margin-bottom: 10px;
+}
+
+.dashboard-card h3 {
+    color: #0757a0;
+
+    margin-bottom: 7px;
+}
+
+.dashboard-card p {
+    color: #666;
+
+    font-size: 14px;
+}
+
+
+/* =========================
+   ADD TEACHER PAGE
+========================= */
+
+.form-page {
+    width: 100%;
+
+    max-width: 500px;
+
+    margin: 20px auto;
+}
+
+.form-box {
+    background: white;
+
+    padding: 25px;
+
+    border-radius: 20px;
+
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.form-box h1 {
+    color: #0757a0;
+
+    font-size: 25px;
+
+    margin-bottom: 5px;
+}
+
+.form-box > p {
+    color: #666;
+
+    margin-bottom: 20px;
+}
+
+.form-box label {
+    margin-top: 10px;
+}
+
+.form-box input,
+.form-box select {
+    margin-bottom: 8px;
+}
+
+.form-box button {
+    margin-top: 10px;
+}
+
+.back-btn {
+    background: #6c757d;
+
+    margin-top: 10px !important;
+}
+
+#teacherMessage {
+    text-align: center;
+
+    margin-top: 15px;
+
+    font-weight: bold;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 500px) {
+
+    body {
+        padding: 15px;
+    }
+
+    .app {
+        margin-top: 20px;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .top-header {
+        padding: 15px;
+    }
+
+    .top-header h1 {
+        font-size: 20px;
+    }
+
+    .logout-btn {
+        padding: 9px 12px;
+
+        font-size: 13px;
+    }
+
+    .dashboard-card {
+        padding: 18px 10px;
+    }
+
+    .card-icon {
+        font-size: 34px;
+    }
+
+    .form-box {
+        padding: 20px;
+    }
+}
